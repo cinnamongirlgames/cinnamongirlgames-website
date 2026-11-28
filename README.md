@@ -10,6 +10,7 @@ Every time a change is saved to the `main` branch here, Cloudflare puts the new 
 - `index.html` - the homepage (the words and sections)
 - `css/style.css` - the look (colours, fonts, spacing). Colours are at the top.
 - `images/` - pictures and the little site icon
+- `fonts/` - mar's own Neva handwriting font
 
 ## Growing the site later
 
