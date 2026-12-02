@@ -3,27 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cinnamongirlgames</title>
+  <title>cinnamongirlgames.com</title>
   <meta name="description" content="cinnamongirlgames. Coming soon!">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/neva9.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
-  <header class="top-bar">
-    <p class="site-name">cinnamon<span class="girl">girl</span>games<span class="dotcom">.com</span></p>
-  </header>
-
-  <main class="wip">
-    <div class="card">
-      <h1>coming soon...</h1>
+  <div class="page">
+    <div class="box">
+      <header class="head">
+        <img src="images/icon.png" alt="">
+        <h1>cinnamongirlgames<span>.com</span></h1>
+      </header>
+      <main class="soon"><p>coming soon...</p></main>
     </div>
-  </main>
+  </div>
 
-  <footer class="site-footer">
-    <p><span class="copy-sign">&copy;</span> 2026 cinnamongirlgames. all rights reserved.</p>
-  </footer>
+  <footer><em>&copy;</em> 2026 cinnamongirlgames. all rights reserved.</footer>
+
+  <script>
+  // pink edge drawn like the wire basket: dark pink edge, pink tube, white shine, soft shadow
+  function drawRim() {
+    const box = document.querySelector('.box');
+    const band = parseFloat(getComputedStyle(box).borderTopWidth);
+    const small = innerWidth <= 700, t = small ? 10 : 16;
+    let svg = box.querySelector('svg.rim');
+    if (!svg) {
+      svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'rim');
+      box.appendChild(svg);
+    }
+    const m = small ? 12 : 30, W = box.offsetWidth, H = box.offsetHeight;
+    Object.assign(svg.style, { left: (-m - band) + 'px', top: (-m - band) + 'px', width: (W + 2 * m) + 'px', height: (H + 2 * m) + 'px' });
+    svg.setAttribute('viewBox', `0 0 ${W + 2 * m} ${H + 2 * m}`);
+    const r = `x="${m}" y="${m}" width="${W}" height="${H}" rx="6"`;
+    svg.innerHTML = `<g fill="none" stroke-linejoin="round" style="filter:drop-shadow(3px 6px 3px rgba(80,30,45,.25))">
+      <rect ${r} stroke="#c76f8a" stroke-width="${t + 3}"/>
+      <rect ${r} stroke="#f7b6c8" stroke-width="${t}"/>
+      <rect ${r} stroke="#ffe6ee" stroke-width="${t * .28}" transform="translate(-1.5,-2)"/></g>`;
+  }
+  document.fonts.ready.then(drawRim);
+  addEventListener('resize', drawRim);
+  addEventListener('load', drawRim);
+  </script>
 
 </body>
 </html>

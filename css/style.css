@@ -1,6 +1,8 @@
 /* ============================================
    Cinnamon Girl Games - main stylesheet
-   Change the colours below to restyle the whole site.
+   v12 "pink box" look: cream page, polka dot band,
+   pale pink box with a glossy pink basket-style edge
+   (the edge is drawn by the little script in index.html).
    ============================================ */
 
 /* mar's own handwriting font */
@@ -11,98 +13,69 @@
 }
 
 :root {
-  --pink-dark: #c92e5a;   /* top strip, dark stripes */
-  --pink-light: #e5799b;  /* light stripes, card */
-  --shadow-pink: #a8244a; /* shadow under the writing */
-  --white: #ffffff;
+  --ink: #1d0a1c;       /* writing */
+  --boxpink: #fff6f9;   /* inside the box (the icon's highlight pink) */
+  --cream: #fefcf6;     /* page around the box */
+  --band: 48px;         /* width of the polka dot band */
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { height: 100%; }
+html, body { background: #fff; overflow-x: hidden; }
 
 body {
-  margin: 0;
+  font-family: "Neva9", cursive;
+  color: var(--ink);
+  letter-spacing: .04em;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--white);
-  font-family: "Neva9", cursive;
 }
 
-/* white writing with a thin outline and dark pink shadow */
-.site-name,
-.card h1,
-.site-footer p {
-  margin: 0;
-  font-family: "Neva9", cursive;
-  font-weight: 400;
-  color: var(--white);
-  letter-spacing: 0.04em;
-  -webkit-text-stroke: 0.6px var(--white);
-  text-shadow: 0 2px 0 var(--shadow-pink);
-}
-
-/* ---------- Plain dark pink strip at the top ---------- */
-.top-bar {
-  flex-shrink: 0;
-  padding: 16px 16px 22px;
-  background-color: var(--pink-dark);
-  text-align: center;
-}
-
-.site-name {
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
-  line-height: 1.1;
-}
-.site-name .girl { font-size: 1.1em; }
-.site-name .dotcom { font-size: 0.85em; }
-
-/* ---------- "coming soon..." card ---------- */
-.wip {
+.page {
   flex: 1;
+  background: var(--cream);
+  padding: 56px 16px 64px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 40px 16px;
-  text-align: center;
 }
 
-.card {
-  width: 100%;
-  max-width: 640px;
-  padding: 48px 28px 52px;
-  border-radius: 26px;
-  background: var(--pink-light);
-  outline: 3px dashed var(--white);
-  outline-offset: -12px;
-  box-shadow: 0 6px 0 var(--pink-dark);
-}
-
-.card h1 {
-  font-size: clamp(2.6rem, 10vw, 5.5rem);
-  line-height: 1.1;
-  text-shadow: 0 3px 0 var(--shadow-pink);
-}
-
-/* ---------- Candy stripe footer ---------- */
-.site-footer {
-  padding: 12px 16px;
-  text-align: center;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--pink-light) 0 14px,
-    var(--pink-dark) 14px 28px
-  );
-}
-
-.site-footer p { font-size: 1.35rem; }
-
-/* bigger, clearer copyright sign (the font draws it small and high) */
-.copy-sign {
-  display: inline-block;
-  font-size: 2.3em;
-  line-height: 0;
+/* the big box: polka dot band outside, pale pink inside */
+.box {
   position: relative;
-  top: 0.4em;
-  margin-right: 0.05em;
+  width: min(1180px, 100%);
+  min-height: 1509px;   /* same size as the full v12 homepage */
+  display: flex;
+  flex-direction: column;
+  border: var(--band) solid transparent;
+  background:
+    linear-gradient(var(--boxpink), var(--boxpink)) padding-box,
+    url("../images/dots-spaced.svg") 0 0 / 60px border-box,
+    var(--cream) border-box;
+}
+
+.rim { position: absolute; pointer-events: none; z-index: 6; overflow: visible; }
+
+.head { display: flex; align-items: center; gap: 14px; padding: 30px 44px 22px; }
+.head img { height: 92px; }
+.head h1 { font-weight: normal; font-size: 62px; color: #000; letter-spacing: .05em; line-height: 1.1; }
+.head h1 span { font-size: .78em; }
+
+.soon { flex: 1; display: flex; align-items: center; justify-content: center; padding: 50px 20px 70px; }
+.soon p { font-size: 64px; letter-spacing: .06em; }
+
+footer { background: #fff; border-top: 2px solid var(--ink); padding: 18px 16px; font-size: 17px; text-align: center; }
+/* the font draws © small and high, so make it bigger and nudge it down */
+footer em { font-style: normal; font-size: 2.2em; line-height: 0; vertical-align: -.35em; }
+
+/* phones */
+@media (max-width: 700px) {
+  :root { --band: 22px; }
+  .page { padding: 30px 16px 36px; }
+  .box { min-height: calc(100vh - 160px); background-size: auto, 34px, auto; }
+  .head { padding: 18px 16px 14px; gap: 8px; }
+  .head img { height: 46px; }
+  .head h1 { font-size: clamp(19px, 6.2vw, 30px); }
+  .soon p { font-size: 40px; }
+  footer { font-size: 13px; }
 }
